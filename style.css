@@ -1,0 +1,739 @@
+/* ==========================================================================
+   LINKTREE PROFISSIONAL — JULIA MEDEIROS
+   Design Premium Direto: Sem aro ou mockup de celular
+   Identidade Visual: #F6EFCC (Creme) & #014646 (Verde-Petróleo Profundo)
+   Tipografia: Playfair Display (Serif Elegante) & Plus Jakarta Sans (UI)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. RESET & VARIÁVEIS CSS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta Obrigatória do Projeto */
+  --color-bg-primary: #F6EFCC;          /* Fundo Creme Suave */
+  --color-bg-cream-light: #FBF8EA;     /* Variação Iluminada */
+  --color-bg-cream-dark: #E6DCB5;      /* Variação Suave de Sombra */
+  --color-bg-arch-outer: #EFE4BC;
+  --color-bg-arch-inner: #DFCFA0;
+  
+  --color-teal-primary: #014646;        /* Verde-Petróleo Principal */
+  --color-teal-dark: #002d2d;           /* Verde-Petróleo Profundo */
+  --color-teal-light: #0d5d5d;          /* Verde-Petróleo Claro */
+  --color-teal-soft: rgba(1, 70, 70, 0.07); /* Fundo Suave */
+  --color-teal-muted: #4a6868;          /* Texto Secundário */
+  --color-card-bg: #FFFFFF;             /* Fundo dos Cartões */
+  
+  --color-gold-accent: #C7A75C;         /* Dourado Imperial */
+  --color-gold-light: #E8D5A0;
+
+  /* Tipografia */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Efeitos e Sombras */
+  --shadow-card: 0 4px 16px rgba(1, 70, 70, 0.06);
+  --shadow-card-hover: 0 10px 24px rgba(1, 70, 70, 0.12);
+  --shadow-featured: 0 8px 24px rgba(1, 70, 70, 0.14);
+  --shadow-profile: 0 16px 45px rgba(1, 70, 70, 0.08), 0 2px 8px rgba(1, 70, 70, 0.04);
+  --border-radius-card: 18px;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--color-bg-primary);
+  color: var(--color-teal-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-bg-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 36px 16px;
+}
+
+/* --------------------------------------------------------------------------
+   2. ELEMENTOS AMBIENTAIS DE FUNDO
+   -------------------------------------------------------------------------- */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  z-index: 0;
+  opacity: 0.5;
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+.ambient-glow-1 {
+  width: 520px;
+  height: 520px;
+  top: -150px;
+  left: 10%;
+  background: radial-gradient(circle, rgba(234, 223, 184, 0.9) 0%, rgba(246, 239, 204, 0) 70%);
+}
+
+.ambient-glow-2 {
+  width: 650px;
+  height: 650px;
+  bottom: -200px;
+  right: 5%;
+  background: radial-gradient(circle, rgba(1, 70, 70, 0.08) 0%, rgba(246, 239, 204, 0) 70%);
+}
+
+/* --------------------------------------------------------------------------
+   3. CONTAINER PRINCIPAL DO LINKTREE
+   -------------------------------------------------------------------------- */
+.linktree-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.linktree-card {
+  position: relative;
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: var(--shadow-profile);
+  border: 1px solid rgba(1, 70, 70, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+/* --------------------------------------------------------------------------
+   4. CABEÇALHO / COMPOSIÇÃO FULL-BLEED (FORMATO DA REFERÊNCIA)
+   -------------------------------------------------------------------------- */
+.profile-header {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background-color: var(--color-bg-primary);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Fotografia Full-Bleed de Julia com Arcos Arquitetônicos Integrados */
+.portrait-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: hidden;
+  animation: portraitEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 8%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.portrait-container:hover .portrait-img {
+  transform: scale(1.02);
+}
+
+/* Gradiente na base da foto para contraste tipográfico perfeito */
+.portrait-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg, 
+    rgba(0, 0, 0, 0) 0%, 
+    rgba(0, 0, 0, 0) 58%, 
+    rgba(1, 70, 70, 0.2) 74%, 
+    rgba(1, 70, 70, 0.78) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Tipografia Sobreposta: Julia Medeiros (Exatamente como a referência) */
+.name-overlay {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 15;
+  pointer-events: none;
+  padding: 0 16px;
+}
+
+.professional-title {
+  font-family: var(--font-serif);
+  font-size: 2.65rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  text-shadow: 
+    0 2px 10px rgba(0, 0, 0, 0.65),
+    0 4px 24px rgba(1, 70, 70, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.professional-title .first-name {
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 1.2px;
+}
+
+.professional-title .last-name {
+  font-size: 2.85rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-top: -3px;
+}
+
+/* --------------------------------------------------------------------------
+   5. PAINEL DOS CARTÕES (ESTRUTURA LINKTREE)
+   -------------------------------------------------------------------------- */
+.content-panel {
+  position: relative;
+  z-index: 10;
+  background-color: var(--color-card-bg);
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  margin-top: -18px;
+  padding: 26px 20px 36px;
+  box-shadow: 0 -12px 35px rgba(1, 70, 70, 0.08);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  animation: panelSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Identidade / Subtítulos */
+.profile-meta {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.main-tagline {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--color-teal-primary);
+  line-height: 1.35;
+  letter-spacing: 0.1px;
+  margin-bottom: 8px;
+}
+
+.sub-tags {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 14px;
+  background-color: rgba(1, 70, 70, 0.05);
+  border-radius: 30px;
+  border: 1px solid rgba(1, 70, 70, 0.08);
+}
+
+.tag-item {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-teal-primary);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.tag-separator {
+  color: var(--color-gold-accent);
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* --------------------------------------------------------------------------
+   6. CARTÕES DE NAVEGAÇÃO (BOTÕES 01 A 05)
+   -------------------------------------------------------------------------- */
+.links-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+}
+
+.nav-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  background-color: var(--color-card-bg);
+  border-radius: var(--border-radius-card);
+  border: 1px solid rgba(1, 70, 70, 0.1);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0;
+  animation: cardFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered Delay para Entrada Suave dos Cartões */
+.nav-card:nth-child(1) { animation-delay: 0.25s; }
+.nav-card:nth-child(2) { animation-delay: 0.35s; }
+.nav-card:nth-child(3) { animation-delay: 0.45s; }
+.nav-card:nth-child(4) { animation-delay: 0.55s; }
+.nav-card:nth-child(5) { animation-delay: 0.65s; }
+
+.card-inner {
+  display: flex;
+  align-items: center;
+  padding: 14px 15px;
+  gap: 14px;
+}
+
+/* Ícone Squircle à Esquerda (Fundo Verde-Petróleo #014646) */
+.icon-squircle {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-teal-primary);
+  color: var(--color-bg-primary);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(1, 70, 70, 0.2);
+  transition: var(--transition-bounce);
+}
+
+.icon-squircle svg {
+  width: 25px;
+  height: 25px;
+  transition: transform 0.3s ease;
+}
+
+/* Detalhes de Texto do Cartão */
+.card-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-teal-primary);
+  letter-spacing: -0.1px;
+  line-height: 1.25;
+}
+
+.card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  color: var(--color-teal-muted);
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+/* Seta Circular à Direita */
+.arrow-pill {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(1, 70, 70, 0.06);
+  color: var(--color-teal-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.arrow-pill svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   INTERAÇÕES & HOVER DOS CARTÕES
+   ========================================================================== */
+.nav-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(1, 70, 70, 0.25);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.nav-card:hover .icon-squircle {
+  transform: scale(1.06);
+  background-color: var(--color-teal-dark);
+}
+
+.nav-card:hover .icon-squircle svg {
+  transform: scale(1.08);
+}
+
+.nav-card:hover .arrow-pill {
+  background-color: var(--color-teal-primary);
+  color: var(--color-bg-primary);
+}
+
+.nav-card:hover .arrow-pill svg {
+  transform: translateX(2.5px);
+}
+
+.nav-card:active {
+  transform: scale(0.985);
+}
+
+/* ==========================================================================
+   BOTÃO 01 — DESTAQUE ESPECIAL (AGENDAR MEU HORÁRIO)
+   ========================================================================== */
+.featured-button {
+  border: 1.5px solid var(--color-teal-primary);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF7EB 100%);
+  box-shadow: var(--shadow-featured);
+}
+
+.badge-featured {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--color-teal-primary);
+  color: var(--color-bg-primary);
+  padding: 4px 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border-bottom-right-radius: 12px;
+  width: fit-content;
+}
+
+.badge-sparkle {
+  width: 11px;
+  height: 11px;
+  color: var(--color-gold-accent);
+}
+
+.featured-button .icon-squircle {
+  background: linear-gradient(135deg, var(--color-teal-primary) 0%, #002d2d 100%);
+  box-shadow: 0 4px 16px rgba(1, 70, 70, 0.3);
+}
+
+.featured-button:hover {
+  box-shadow: 0 12px 32px rgba(1, 70, 70, 0.22);
+}
+
+/* ==========================================================================
+   BOTÃO 05 — DETALHE DO ENDEREÇO
+   ========================================================================== */
+.address-chip {
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 3px 8px;
+  background: rgba(1, 70, 70, 0.05);
+  border-radius: 6px;
+  font-size: 0.68rem;
+  color: var(--color-teal-primary);
+  font-weight: 500;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.address-chip svg {
+  flex-shrink: 0;
+  color: var(--color-teal-primary);
+}
+
+/* --------------------------------------------------------------------------
+   7. RODAPÉ DO LINKTREE
+   -------------------------------------------------------------------------- */
+.profile-footer {
+  margin-top: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(1, 70, 70, 0.2), transparent);
+  margin-bottom: 12px;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-teal-primary);
+  letter-spacing: 0.3px;
+}
+
+.footer-subtitle {
+  font-size: 0.74rem;
+  color: var(--color-teal-muted);
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.share-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid rgba(1, 70, 70, 0.2);
+  color: var(--color-teal-primary);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.share-profile-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.share-profile-btn:hover {
+  background-color: var(--color-teal-primary);
+  color: var(--color-bg-primary);
+  border-color: var(--color-teal-primary);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   8. TOAST NOTIFICATION
+   -------------------------------------------------------------------------- */
+.toast-notification {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #181c1c;
+  color: var(--color-bg-primary);
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 100;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.toast-notification.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.toast-notification svg {
+  width: 18px;
+  height: 18px;
+  color: #55d6a2;
+}
+
+/* --------------------------------------------------------------------------
+   9. ANIMAÇÕES KEYFRAMES
+   -------------------------------------------------------------------------- */
+@keyframes portraitEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes panelSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVIDADE (MOBILE-FIRST PARA INSTAGRAM BIO)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  html {
+    background-color: #FFFFFF; /* Fundo branco no html para que a barra inferior do Safari / iOS fique branca */
+  }
+
+  body {
+    padding: 0;
+    background-color: #FFFFFF; /* Fundo branco no mobile para eliminar qualquer faixa creme no rodapé */
+    align-items: flex-start;
+  }
+
+  .ambient-glow {
+    display: none;
+  }
+
+  .linktree-wrapper {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #FFFFFF;
+  }
+
+  .linktree-card {
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #FFFFFF;
+    flex: 1;
+  }
+
+  .profile-header {
+    height: 440px;
+    padding-top: 0;
+  }
+
+  .name-overlay {
+    bottom: 30px;
+  }
+
+  .professional-title .first-name {
+    font-size: 2.2rem;
+  }
+
+  .professional-title .last-name {
+    font-size: 2.5rem;
+  }
+
+  .content-panel {
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    padding: 22px 14px calc(42px + env(safe-area-inset-bottom, 24px));
+    flex: 1;
+    background-color: #FFFFFF;
+  }
+
+  .main-tagline {
+    font-size: 1.05rem;
+  }
+
+  .card-inner {
+    padding: 12px 12px;
+    gap: 12px;
+  }
+
+  .icon-squircle {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .card-title {
+    font-size: 1.02rem;
+  }
+
+  .card-desc {
+    font-size: 0.75rem;
+  }
+}
+
+/* Dispositivos com telas muito pequenas (< 360px) */
+@media (max-width: 360px) {
+  .profile-header {
+    height: 340px;
+  }
+
+  .professional-title .first-name {
+    font-size: 1.95rem;
+  }
+
+  .professional-title .last-name {
+    font-size: 2.2rem;
+  }
+
+  .card-inner {
+    padding: 11px 10px;
+    gap: 10px;
+  }
+
+  .icon-squircle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .card-title {
+    font-size: 0.98rem;
+  }
+
+  .card-desc {
+    font-size: 0.72rem;
+  }
+}

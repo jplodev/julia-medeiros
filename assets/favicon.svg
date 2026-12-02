@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#F6EFCC"/>
+  <path d="M12 56 V 28 A 20 20 0 0 1 52 28 V 56" fill="none" stroke="#014646" stroke-width="2" opacity="0.3"/>
+  <text x="32" y="42" font-family="'Playfair Display', Georgia, serif" font-size="24" font-weight="700" fill="#014646" text-anchor="middle" letter-spacing="1">JM</text>
+  <circle cx="32" cy="18" r="2.5" fill="#014646"/>
+</svg>
+

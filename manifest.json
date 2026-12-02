@@ -1,0 +1,19 @@
+{
+  "name": "Julia Medeiros | Regeneração Capilar Integrativa",
+  "short_name": "Julia Medeiros",
+  "description": "Regeneração capilar com abordagem integrativa • Fácisa, Tração Cíclica e Método UM FIO em Cambará - PR.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6EFCC",
+  "theme_color": "#014646",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
